@@ -10,9 +10,14 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 import os
 from pathlib import Path
+if __package__:
+    from .books import router as books_router
+else:
+    from books import router as books_router
 
 app = FastAPI(title="Mergington High School API",
               description="API for viewing and signing up for extracurricular activities")
+app.include_router(books_router)
 
 # Mount the static files directory
 current_dir = Path(__file__).parent
@@ -44,7 +49,7 @@ activities = {
 
 @app.get("/")
 def root():
-    return RedirectResponse(url="/static/index.html")
+    return RedirectResponse(url="/static/books.html")
 
 
 @app.get("/activities")

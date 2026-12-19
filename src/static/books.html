@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Reading List</title>
+    <link rel="stylesheet" href="books.css" />
+  </head>
+  <body>
+    <header>
+      <h1>My Reading List</h1>
+      <p>Keep track of books you want to read and books you have read.</p>
+    </header>
+    <main>
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Add a book</h2>
+        <form id="book-form">
+          <label for="title">Title</label>
+          <input id="title" name="title" required maxlength="500" />
+          <label for="author">Author</label>
+          <input id="author" name="author" required maxlength="500" />
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="want to read">Want to read</option>
+            <option value="reading">Reading</option>
+            <option value="finished">Finished</option>
+          </select>
+          <div class="date-fields">
+            <div>
+              <label for="date_started">Date started</label>
+              <input id="date_started" name="date_started" type="date" />
+            </div>
+            <div>
+              <label for="date_finished">Date finished</label>
+              <input id="date_finished" name="date_finished" type="date" />
+            </div>
+          </div>
+          <label for="rating">Rating (1–10)</label>
+          <input id="rating" name="rating" type="number" min="1" max="10" step="1" />
+          <label for="review">Review (optional)</label>
+          <textarea id="review" name="review" rows="3"></textarea>
+          <label for="notes">Why I want to read it</label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+          <div class="actions">
+            <button type="submit" id="save-button">Add book</button>
+            <button type="button" id="cancel-button" class="secondary" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+      <section aria-labelledby="list-title">
+        <div class="list-heading">
+          <h2 id="list-title">My books</h2>
+          <div>
+            <label for="filter">Show</label>
+            <select id="filter">
+              <option value="all">All books</option>
+              <option value="want to read">Want to read</option>
+              <option value="reading">Reading</option>
+              <option value="finished">Finished</option>
+            </select>
+          </div>
+        </div>
+        <div id="book-list"><p>Loading books...</p></div>
+      </section>
+    </main>
+    <script src="books.js"></script>
+  </body>
+</html>
